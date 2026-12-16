@@ -109,7 +109,7 @@ SKILLS = [
     ("Endpoint and malware analysis", "YARA, Loki, Thor, CAPA, PEStudio, FlareVM, REMnux, ANY.RUN"),
     ("Threat intelligence", "MISP, OpenCTI, VirusTotal, MalwareBazaar, Cisco Talos, MITRE ATT&CK mapping"),
     ("Networking and infrastructure", "Wireshark, Nmap, tcpdump, Metasploit, Active Directory, VPN, TCP/IP"),
-    ("Programming and automation", "Python, PowerShell, C#, .NET Core, SQL, Git"),
+    ("Programming and automation", "Python, Bash, PowerShell, C#, .NET Core, SQL, Git"),
 ]
 EDUCATION = [
     ("B.Sc. in Cybersecurity", "Miva Open University, expected September 2027"),
