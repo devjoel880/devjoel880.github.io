@@ -238,8 +238,13 @@ def home(posts):
     seen = sum(1 for s in STEPS if s[2])
     insider = PROJECTS[1][1][0][4]
 
+    # one span per letter, so the name can appear letter by letter (timing is in site.css)
+    name = "Gbolahan Joel Adeoye"
+    count = iter(range(len(name)))
+    letters = "".join(c if c == " " else f'<span style="--i:{next(count)}">{c}</span>' for c in name)
+
     main = f"""<div class="hero">
-<div class="title"><h1>Gbolahan Joel Adeoye</h1><img src="img/avatar.webp" width="460" height="460" alt="Gbolahan’s profile picture, a cartoon of Bart Simpson slouched in a chair"></div>
+<div class="title"><h1 aria-label="{name}"><span aria-hidden="true">{letters}</span></h1><img src="img/avatar.webp" width="460" height="460" alt="Gbolahan’s profile picture, a cartoon of Bart Simpson slouched in a chair"></div>
 <div class="under">
 <p class="role">Cybersecurity Engineer<br>AWS Student Builder Group Leader, Miva Open University.</p>
 <div><div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="blog/index.html">Read the blog</a></div></div>
