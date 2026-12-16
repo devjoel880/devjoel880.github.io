@@ -99,6 +99,11 @@ JOBS = [
      ]),
 ]
 
+# AWS Student Builder Group work, newest first. Each entry is
+# (date, title, description, picture in docs/img or None, link or None), for example:
+# ("2027-01-20", "Title", "What happened and what came of it.", "leadership/photo.webp", "https://..."),
+LEADERSHIP = []
+
 SKILLS = [
     ("Detection and monitoring", "Microsoft Sentinel, Splunk, ELK Stack, Wazuh, Sysmon, Snort, log analysis"),
     ("Endpoint and malware analysis", "YARA, Loki, Thor, CAPA, PEStudio, FlareVM, REMnux, ANY.RUN"),
@@ -173,7 +178,7 @@ def page(path, title, desc, main, root="", current="", extra=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><div class="bar">
 <a class="me" href="{root}index.html" aria-label="Gbolahan Joel Adeoye, home"><img src="{root}img/avatar.webp" width="460" height="460" alt=""><span>Gbolahan Adeoye</span></a>
-<nav aria-label="Main">{nav("Work", "index.html#work", "work")}{nav("Experience", "index.html#experience", "experience")}{nav("Blog", "blog/index.html", "blog")}<a href="#contact">Contact</a></nav>
+<nav aria-label="Main">{nav("Work", "index.html#work", "work")}{nav("Experience", "index.html#experience", "experience")}{nav("Leadership", "leadership.html", "leadership")}{nav("Blog", "blog/index.html", "blog")}<a href="#contact">Contact</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </div></header>
 <main id="main" class="wrap">
@@ -236,9 +241,8 @@ def home(posts):
     main = f"""<div class="hero">
 <div class="title"><h1>Gbolahan Joel Adeoye</h1><img src="img/avatar.webp" width="460" height="460" alt="Gbolahan’s profile picture, a cartoon of Bart Simpson slouched in a chair"></div>
 <div class="under">
-<p class="role">Cybersecurity engineer at CyberSOC Africa, and the first AWS Student Builder Group Leader at Miva Open University.</p>
-<div><p class="soft">I attack my own labs, look for what the logs missed, and write the detections that close the gap.</p>
-<div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="blog/index.html">Read the blog</a></div></div>
+<p class="role">Cybersecurity Engineer<br>AWS Student Builder Group Leader, Miva Open University.</p>
+<div><div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="blog/index.html">Read the blog</a></div></div>
 </div>
 <div class="trace panel dark play">
 <div class="top"><h2>What Splunk saw when I attacked my own server</h2>
@@ -265,7 +269,8 @@ def home(posts):
 <div class="panel">{jobs}</div>
 <div class="duo">
 <div class="panel dark aws"><h2>The first AWS Student Builder Group Leader at Miva Open University</h2>
-<p class="soft">Student Builder Groups are AWS’s campus communities for students learning to build in the cloud. I’ve just started as the first person to lead one at Miva, where I’m studying for my degree in cybersecurity.</p></div>
+<p class="soft">Student Builder Groups are AWS’s campus communities for students learning to build in the cloud. I’ve just started as the first person to lead one at Miva, where I’m studying for my degree in cybersecurity.</p>
+<p><a class="btn" href="leadership.html">Leadership</a></p></div>
 <div class="panel"><h2 class="sm">Education and certifications</h2><dl class="edu">{edu}</dl></div>
 </div>
 <div class="panel skills"><h2 class="sm">Skills</h2><dl>{skills}</dl></div>
@@ -276,8 +281,28 @@ def home(posts):
 <div class="grid">{"".join(post_card(p, "") for p in posts[:3])}</div>
 <p class="allposts"><a class="btn" href="blog/index.html">All {len(posts)} posts</a></p>
 </section>"""
-    page("index.html", "Gbolahan Joel Adeoye, cybersecurity engineer",
+    page("index.html", "Gbolahan Joel Adeoye | Cybersecurity Engineer",
          "Cybersecurity engineer at CyberSOC Africa. Detection engineering, malware analysis and cloud security labs.", main)
+
+
+def leadership():
+    def card(when, title, text, image, link):
+        d = date.fromisoformat(when)
+        shot = f'<div class="shot"><img src="img/{image}" alt="" loading="lazy"></div>' if image else ""
+        name = f'<a href="{escape(link)}">{escape(title)}</a>' if link else escape(title)
+        return (f'<article class="card w3">{shot}<div class="txt"><p class="meta soft"><time datetime="{when}">{d.day} {d:%B %Y}</time></p>'
+                f'<h3>{name}</h3><p>{escape(text)}</p></div></article>')
+
+    work = (f'<div class="grid">{"".join(card(*e) for e in LEADERSHIP)}</div>' if LEADERSHIP else
+            '<div class="panel"><p class="soft">I’ve only just started. Events, workshops and projects from the group will be posted here.</p></div>')
+    main = f"""<div class="bloghead"><h1>Leadership</h1>
+<p class="soft">My work as an AWS Student Builder Group Leader.</p></div>
+<div class="panel dark aws"><h2>The first AWS Student Builder Group Leader at Miva Open University</h2>
+<p class="soft">Student Builder Groups are AWS’s campus communities for students learning to build in the cloud. I’m the first person to lead one at Miva, where I’m studying for my degree in cybersecurity.</p></div>
+<section class="sbg"><div class="head"><h2>Group work</h2></div>
+{work}</section>"""
+    page("leadership.html", "Leadership | Gbolahan Joel Adeoye",
+         "Gbolahan Joel Adeoye’s work as the first AWS Student Builder Group Leader at Miva Open University.", main, "", "leadership")
 
 
 def blog(posts):
@@ -315,5 +340,6 @@ def blog(posts):
 if __name__ == "__main__":
     posts = load_posts()
     home(posts)
+    leadership()
     blog(posts)
-    print(f"Built the home page and {len(posts)} posts in {OUT}")
+    print(f"Built the home page, leadership page and {len(posts)} posts in {OUT}")

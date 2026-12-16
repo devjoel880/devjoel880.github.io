@@ -6,7 +6,7 @@ const morph=f=>document.startViewTransition&&!calm?document.startViewTransition(
 // theme
 const root=document.documentElement;
 $('#theme').onclick=()=>{
-  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  const dark=root.dataset.theme==='dark';
   const next=dark?'light':'dark';
   morph(()=>{root.dataset.theme=next});
   try{localStorage.setItem('theme',next)}catch{}
